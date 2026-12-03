@@ -35,7 +35,18 @@ TEST only accepts deployments from the `release` branch. This is set in `DeployT
 2. Run the **CI/CD** workflow manually on `release` (a push to `release` does not start it).
 3. Run **Publish To Environment** from the `release` branch with app version `current` and environment `TEST`.
 
-No production environment is configured yet.
+### PROD
+
+PROD only accepts deployments from the `release` branch. This is set in `DeployToPROD.Branches` and in the PROD GitHub Environment's deployment branch policy, and the PROD GitHub Environment requires Shiprek's approval before a deployment runs. PROD gets the same `release` commit and build already validated in TEST; nothing is rebuilt.
+
+1. Validate the release in TEST (the steps above).
+2. Run **Publish To Environment** from the `release` branch with app version `current` and environment `PROD`. Nothing may be committed to `release` since the TEST publish, so PROD gets the build TEST validated.
+3. Approve the deployment when GitHub asks.
+
+Prerequisites (one-time, owner's steps):
+
+- The GitHub `PROD` environment, with a deployment branch policy that allows only `release` and Shiprek as required reviewer.
+- The AUTHCONTEXT app granted in BC PROD's **Microsoft Entra Applications**.
 
 ## Website intake import
 
